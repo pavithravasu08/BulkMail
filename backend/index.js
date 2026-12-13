@@ -1,8 +1,16 @@
+const path = require("path");
+
+require("dotenv").config({
+  path: path.resolve(__dirname, ".env")
+});
+
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const nodemailer = require("nodemailer");
 require("dotenv").config();
+
+
 
 const Campaign = require("./models/Campaign");
 
@@ -176,3 +184,5 @@ mongoose.connect(process.env.MONGO_URI)
   .catch(error => {
     console.error("MongoDB Connection Error:", error.message);
   });
+
+ 
